@@ -435,11 +435,12 @@ const zinfo=(c,af,d)=>{const cs=cols(c,d),note=((c.bn||{})[dk(c,d)]||'').trim(),
  return{s,it,g:grp}}),
  when=WDN[new Date(c.year,c.month-1,d).getDay()]+' · '+lab(c,d)+'/'+c.year,
  det=r=>r.s.name+(r.g==='d'||r.g==='a'?'':' ('+r.it.filter(i=>r.g==='n'?i.v==='none':i.v==='part'||i.v==='miss').map(i=>i.l).join(', ')+')'),
- L=['BÁO CÁO BTVN · SCOTS ENGLISH','• Lớp: '+c.name+(c.code?' ('+c.code+')':''),'• AF phụ trách: '+af,'• Buổi học: '+when];
- if(note)L.push('• Nội dung BTVN: '+note);
+ T0=new Date(),isT=T0.getFullYear()===c.year&&T0.getMonth()===c.month-1&&T0.getDate()===d,
+  L=['THẦY GỬI BÁO CÁO BTVN BUỔI NGÀY '+(isT?'HÔM NAY':String(d).padStart(2,'0')+'/'+String(c.month).padStart(2,'0')+'/'+c.year)+' Ạ:','• Lớp: '+c.name+(c.code?' ('+c.code+')':''),'','• Buổi học: '+when];
+ if(note)L.push('','• Nội dung BTVN: '+note);
  [['d','[Hoàn thành]'],['p','[Chưa hoàn thành / Thiếu]'],['n','[Không làm]'],['a','[Nghỉ học]']].forEach(([g,x])=>{const l=rs.filter(r=>r.g===g);if(l.length)L.push('',x+' ('+l.length+'): '+l.map(det).join('; '))});
  const nx=rs.filter(r=>r.g==='x').length;if(nx)L.push('','[Chưa chấm]: '+nx+' học viên');
- L.push('','Phụ huynh vui lòng nhắc các con hoàn thành BTVN đầy đủ và đúng hạn. Trân trọng cảm ơn!');
+ L.push('','Phụ huynh vui lòng nhắc các con hoàn thành BTVN đầy đủ và đúng hạn.','Trân trọng cảm ơn!');
  return{rs,note,when,text:L.join('\n')}};
 
 const AVC=['#134C81','#58B99F','#EF4D31','#FA832E','#6B3FA0','#3AA7C4'];
